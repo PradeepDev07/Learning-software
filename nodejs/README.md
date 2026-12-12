@@ -28,3 +28,8 @@ Build practical backend skills using **Node.js + CommonJS + Express + sqlite3**.
 - Keep routes, controllers, services, and database access separate as the project grows.
 - Return consistent JSON and appropriate HTTP status codes.
 - Never commit secrets or real credentials.
+
+
+## Integrated real-world MVP
+
+After or alongside the ten focused challenges, build the [Stock & Order Management API MVP](./mvp-project/README.md). It combines Express, sqlite3, bcrypt, JWT, validation, authorization, transactions, testing, and production hardening into one coherent product.
