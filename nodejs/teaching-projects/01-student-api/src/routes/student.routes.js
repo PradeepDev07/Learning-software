@@ -1,3 +1,4 @@
+// ROUTER: groups student endpoints; mounting this router under /api/students keeps URLs consistent.
 const express = require("express");
 const studentController = require("../controllers/student.controller");
 

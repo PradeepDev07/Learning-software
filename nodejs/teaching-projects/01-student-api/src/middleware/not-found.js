@@ -1,3 +1,4 @@
+// FALLBACK ROUTE: Express reaches this only when no registered endpoint matched the request.
 function notFound(req, res, next) {
   const error = new Error("Route not found");
   error.statusCode = 404;

@@ -1,3 +1,5 @@
+// AUTHENTICATION LESSON: registration hashes passwords; login verifies them; protected routes verify JWTs.
+// Arrays are temporary demo storage: restarting the process clears users, unlike a real database.
 require("dotenv").config();
 const express=require("express"),bcrypt=require("bcryptjs"),jwt=require("jsonwebtoken"),helmet=require("helmet");
 const app=express();app.use(helmet());app.use(express.json());

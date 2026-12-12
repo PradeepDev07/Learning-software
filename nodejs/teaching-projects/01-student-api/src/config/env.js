@@ -1,3 +1,4 @@
+// CONFIG: centralizes environment parsing so the rest of the app uses one predictable config object.
 require("dotenv").config();
 
 const env = {

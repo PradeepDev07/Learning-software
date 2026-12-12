@@ -1,3 +1,4 @@
+// SERVICE: owns student business rules and data; it deliberately knows nothing about Express req/res.
 const students = [
   {
     id: 1,

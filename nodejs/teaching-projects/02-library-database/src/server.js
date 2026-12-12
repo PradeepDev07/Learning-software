@@ -1,3 +1,5 @@
+// SQLITE LESSON: demonstrates persistent storage and async database access in one small API.
+// The compact style is intentional for the exercise; later projects can split this into layers.
 require("dotenv").config();
 const express=require("express"), sqlite3=require("sqlite3").verbose(), helmet=require("helmet"), morgan=require("morgan");
 const app=express(); app.use(helmet()); app.use(express.json()); app.use(morgan("dev"));

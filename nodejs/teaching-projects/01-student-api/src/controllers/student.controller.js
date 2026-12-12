@@ -1,3 +1,4 @@
+// CONTROLLER: adapts HTTP requests to service operations; business rules stay out of this layer.
 const studentService = require("../services/student.service");
 
 function getAllStudents(req, res) {

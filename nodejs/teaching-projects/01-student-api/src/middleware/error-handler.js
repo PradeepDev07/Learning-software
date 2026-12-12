@@ -1,3 +1,4 @@
+// ERROR MIDDLEWARE: a single response format prevents each route inventing its own error shape.
 function errorHandler(err, req, res, next) {
   console.error(err);
 
