@@ -1,3 +1,5 @@
+// AUTHORIZATION LESSON: authentication identifies the caller; role and ownership checks decide access.
+// In-memory users/posts keep focus on policy; persist them in a database in real applications.
 require("dotenv").config();
 const express=require("express"),bcrypt=require("bcryptjs"),jwt=require("jsonwebtoken");
 const app=express();app.use(express.json());const users=[];const posts=[];let uid=1,pid=1;

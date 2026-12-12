@@ -1,3 +1,5 @@
+// TESTABLE APP: exporting app without always listening lets Supertest exercise HTTP behaviour.
+// Keeping startup behind require.main === module prevents tests from opening a real port.
 const express=require("express");const app=express();app.use(express.json());const books=[];let nextId=1;
 app.get("/api/health",(q,s)=>s.json({status:"ok"}));
 app.get("/api/books",(q,s)=>s.json({data:books}));

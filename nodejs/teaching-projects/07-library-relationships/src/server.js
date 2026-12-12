@@ -1,3 +1,5 @@
+// RELATIONAL DATA LESSON: members, books and loans demonstrate foreign keys and JOINs.
+// Foreign-key enforcement must be enabled for each SQLite connection.
 require("dotenv").config();const express=require("express"),sqlite3=require("sqlite3").verbose();const app=express();app.use(express.json());const db=new sqlite3.Database("./library-relations.db");
 const run=(s,p=[])=>new Promise((r,j)=>db.run(s,p,function(e){e?j(e):r({id:this.lastID,changes:this.changes})})),all=(s,p=[])=>new Promise((r,j)=>db.all(s,p,(e,x)=>e?j(e):r(x)));
 const wrap=f=>(q,s,n)=>Promise.resolve(f(q,s,n)).catch(n);

@@ -1,3 +1,5 @@
+// CRUD LESSON: demonstrates REST resource operations, pagination and parameterized SQLite queries.
+// The ? placeholders keep client-supplied values separate from SQL syntax (SQL injection defence).
 require("dotenv").config();const express=require("express"),sqlite3=require("sqlite3").verbose();const app=express();app.use(express.json());const db=new sqlite3.Database("./books.db");
 const run=(s,p=[])=>new Promise((r,j)=>db.run(s,p,function(e){e?j(e):r({id:this.lastID,changes:this.changes})})),all=(s,p=[])=>new Promise((r,j)=>db.all(s,p,(e,x)=>e?j(e):r(x))),get=(s,p=[])=>new Promise((r,j)=>db.get(s,p,(e,x)=>e?j(e):r(x)));
 const wrap=f=>(q,s,n)=>Promise.resolve(f(q,s,n)).catch(n);

@@ -1,3 +1,5 @@
+// TRANSACTION LESSON: a transfer is one business operation, not two unrelated UPDATEs.
+// BEGIN/COMMIT make both balance changes succeed together; ROLLBACK undoes partial work.
 require("dotenv").config();const express=require("express"),sqlite3=require("sqlite3").verbose();const app=express();app.use(express.json());const db=new sqlite3.Database("./bank.db");
 const run=(s,p=[])=>new Promise((r,j)=>db.run(s,p,function(e){e?j(e):r({id:this.lastID,changes:this.changes})})),all=(s,p=[])=>new Promise((r,j)=>db.all(s,p,(e,x)=>e?j(e):r(x)));
 async function init(){await run("CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY,owner TEXT NOT NULL,balance_paise INTEGER NOT NULL CHECK(balance_paise>=0))");}
